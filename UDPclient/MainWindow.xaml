@@ -1,0 +1,62 @@
+﻿<Window x:Class="UDPclient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UDPclient"
+        mc:Ignorable="d"
+         Title="UDP Клиент" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        
+        <StackPanel Grid.Column="0" Margin="10">
+            <TextBlock Text="Ваш логин:" Margin="0,0,0,5"/>
+            <TextBlock x:Name="CurrentLoginTextBlock" Text="Оффлайн" Margin="0,0,0,10" FontWeight="Bold"/>
+
+            <TextBlock Text="Новый логин:" Margin="0,0,0,5"/>
+            <TextBox x:Name="NewLoginTextBox" Height="25" Margin="0,0,0,5"/>
+            <Button x:Name="ChangeLoginButton" Content="Сменить логин" Height="25" Click="ChangeLogin_Click" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Онлайн:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock x:Name="OnlineCounterText" Text="Онлайн: 0" Margin="0,0,0,10"/>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="200">
+                <ListBox x:Name="OnlineUsersListBox" ItemsSource="{Binding OnlineUsers}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Padding="2"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ScrollViewer>
+        </StackPanel>
+
+
+        <StackPanel Grid.Column="1" Margin="10,10,10,0">
+            <TextBlock Text="Общий чат:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="300">
+                <TextBox x:Name="ChatTextBox"
+                         IsReadOnly="True"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         Margin="0,0,0,10"/>
+            </ScrollViewer>
+
+            <TextBox x:Name="MessageTextBox"
+                     Height="50"
+                     KeyDown="MessageTextBox_KeyDown"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     Margin="0,0,0,10"/>
+
+            <Button x:Name="SendButton"
+                    Content="Отправить"
+                    Height="30"
+                    Click="SendButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
